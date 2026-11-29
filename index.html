@@ -6,6 +6,163 @@
   <title>DocSurge | Digital Presence &amp; Social Media for Doctors</title>
   <meta name="description" content="DocSurge helps doctors, specialists, and clinics build credible digital authority, patient trust, and consistent online visibility." />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Plan Comparison Table & FAQ Styles (Theme-Synced) */
+    .comparison-wrapper {
+      margin-top: 4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem;
+      overflow-x: auto;
+    }
+
+    .comparison-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .comparison-header h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .comparison-header p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-table th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: rgba(20, 184, 166, 0.05);
+    }
+
+    .comparison-table th:first-child {
+      border-top-left-radius: 10px;
+    }
+
+    .comparison-table th:last-child {
+      border-top-right-radius: 10px;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-table td:first-child {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .comparison-table td {
+      color: var(--text-muted);
+    }
+
+    .highlight-col {
+      background: rgba(20, 184, 166, 0.06);
+      color: var(--text-main) !important;
+      font-weight: 500;
+    }
+
+    .check-mark {
+      color: var(--primary-accent);
+      font-weight: 700;
+    }
+
+    .dash-mark {
+      opacity: 0.45;
+    }
+
+    /* FAQ Accordion Styles */
+    .faq-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(20, 184, 166, 0.45);
+    }
+
+    .faq-item summary {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--primary-accent);
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] summary::after {
+      content: "\2212";
+    }
+
+    .faq-answer {
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .faq-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--primary-accent);
+      margin-bottom: 0.45rem;
+    }
+  </style>
 </head>
 <body>
 
@@ -22,6 +179,7 @@
         <a href="#process">How It Works</a>
         <a href="#pricing">Packages</a>
         <a href="#principles">Ethics</a>
+        <a href="#faq">FAQs</a>
         <a href="#contact" class="btn btn-sm btn-primary">Free Audit</a>
       </nav>
 
@@ -245,6 +403,87 @@
           <a href="#contact" class="btn btn-outline btn-full">Choose Clinic Authority</a>
         </div>
       </div>
+
+      <!-- Quick Plan Comparison Table -->
+      <div class="comparison-wrapper">
+        <div class="comparison-header">
+          <h3>Quick Plan Comparison</h3>
+          <p>Compare monthly deliverables, search visibility, and support across all three plans at a glance.</p>
+        </div>
+
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Features &amp; Deliverables</th>
+              <th>Essential Presence<br><small style="font-weight:500;color:var(--text-muted);">&#8377;5,000 / mo</small></th>
+              <th class="highlight-col">Practice Growth<br><small style="font-weight:600;color:var(--primary-accent);">&#8377;32,000 / mo</small></th>
+              <th>Clinic Authority<br><small style="font-weight:500;color:var(--text-muted);">&#8377;55,000 / mo</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Best Suited For</td>
+              <td>Solo doctors starting out</td>
+              <td class="highlight-col">Active specialists &amp; clinics</td>
+              <td>Multi-specialty clinics &amp; senior consultants</td>
+            </tr>
+            <tr>
+              <td>Platforms Managed</td>
+              <td>Instagram &amp; LinkedIn</td>
+              <td class="highlight-col">IG, YouTube Shorts &amp; LinkedIn</td>
+              <td>IG, Full YouTube, LinkedIn &amp; X</td>
+            </tr>
+            <tr>
+              <td>Short-Form Reels (Scripted &amp; Edited)</td>
+              <td>4 Reels / month</td>
+              <td class="highlight-col">12 Reels / month</td>
+              <td>20 Reels / month</td>
+            </tr>
+            <tr>
+              <td>Educational Carousels &amp; Posts</td>
+              <td>8 Graphics / Carousels</td>
+              <td class="highlight-col">10 Carousels &amp; Patient FAQs</td>
+              <td>15+ Carousels &amp; Campaign Creatives</td>
+            </tr>
+            <tr>
+              <td>Long-Form YouTube Explainers</td>
+              <td><span class="dash-mark">&mdash;</span></td>
+              <td class="highlight-col"><span class="dash-mark">&mdash;</span></td>
+              <td><span class="check-mark">&#10003;</span> 2 Videos / month</td>
+            </tr>
+            <tr>
+              <td>Google Business Profile &amp; Local SEO</td>
+              <td>Initial Setup &amp; Basic SEO</td>
+              <td class="highlight-col">Ongoing Local SEO &amp; Review Workflow</td>
+              <td>Advanced Multi-Keyword Local Dominance</td>
+            </tr>
+            <tr>
+              <td>Custom Clinic Appointment Page</td>
+              <td><span class="dash-mark">&mdash;</span></td>
+              <td class="highlight-col"><span class="dash-mark">&mdash;</span></td>
+              <td><span class="check-mark">&#10003;</span> Included &amp; Maintained</td>
+            </tr>
+            <tr>
+              <td>Multi-Doctor Branding &amp; PR</td>
+              <td><span class="dash-mark">&mdash;</span></td>
+              <td class="highlight-col"><span class="dash-mark">&mdash;</span></td>
+              <td><span class="check-mark">&#10003;</span> Included</td>
+            </tr>
+            <tr>
+              <td>Doctor Time Commitment</td>
+              <td>~1 Hour / month</td>
+              <td class="highlight-col">~2 Hours / month</td>
+              <td>~3 Hours / month</td>
+            </tr>
+            <tr>
+              <td>Account Support &amp; Reporting</td>
+              <td>Monthly Summary Report</td>
+              <td class="highlight-col">Dedicated Manager + Bi-Weekly Calls</td>
+              <td>Priority Support + Weekly Analytics</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -269,8 +508,95 @@
     </div>
   </section>
 
+  <!-- Doctor FAQs Section -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Doctor FAQs</span>
+        <h2>Common Questions Before &amp; After Onboarding</h2>
+        <p>Everything you need to know about medical compliance, time commitment, shooting, and results.</p>
+      </div>
+
+      <div class="faq-list">
+        <!-- Before Joining -->
+        <details class="faq-item" open>
+          <summary>
+            <span><span class="faq-tag">Before Joining</span><br>Is this compliant with NMC / medical advertising guidelines?</span>
+          </summary>
+          <div class="faq-answer">
+            Yes. We never use sensational claims, guaranteed cure promises, before-and-after patient exploitation, or aggressive solicitation. Every piece of content is structured around ethical public health awareness, preventive education, and accurate clinical explanations that uphold the dignity of your medical registration.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Before Joining</span><br>I have a busy OPD and surgery schedule. How much time will this take?</span>
+          </summary>
+          <div class="faq-answer">
+            Only about 2 hours per month. Our medical content team handles topic research, scriptwriting, teleprompter formatting, editing, captions, and scheduling. You only need to review the scripts and record your videos in a single monthly batch session.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Before Joining</span><br>I am camera-shy or have never recorded videos before. Can you help?</span>
+          </summary>
+          <div class="faq-answer">
+            Absolutely. Most doctors we work with start with zero on-camera experience. We provide crisp, conversational scripts broken into short 2–3 line cues, coach you on lighting, framing, and delivery, and edit out pauses or retakes seamlessly so you look confident and natural.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">Before Joining</span><br>How quickly will I start seeing patient inquiries and profile growth?</span>
+          </summary>
+          <div class="faq-answer">
+            Profile credibility and local Google Business visibility typically improve within the first 30 to 45 days. Consistent patient inquiries, direct calls, and appointment bookings compound between months 2 and 4 as patients repeatedly see your educational videos and verified local reviews before choosing a doctor.
+          </div>
+        </details>
+
+        <!-- After Joining -->
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">After Joining</span><br>Do I get to review and approve every script and video before it goes live?</span>
+          </summary>
+          <div class="faq-answer">
+            100%. Nothing is ever published on your profiles without your explicit sign-off. You review all scripts before shooting and approve final edited reels, carousels, and captions on WhatsApp or your content dashboard before scheduling.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">After Joining</span><br>How does the monthly shooting process work if we are in different cities?</span>
+          </summary>
+          <div class="faq-answer">
+            Our remote workflow is built for doctors across India. You can record comfortably on a modern smartphone in your consultation room using our simple setup guide, upload raw clips to a shared folder, and our post-production team transforms them into studio-grade educational videos.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">After Joining</span><br>Who owns the social media accounts, videos, and Google Business Profile?</span>
+          </summary>
+          <div class="faq-answer">
+            You retain 100% ownership and admin control of your Instagram, YouTube, LinkedIn, Google Business Profile, and all raw/edited content assets from day one. We work strictly as your authorized digital management team.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span><span class="faq-tag">After Joining</span><br>Can I upgrade, downgrade, or pause my plan later?</span>
+          </summary>
+          <div class="faq-answer">
+            Yes. Our retainers are flexible with no rigid multi-year lock-ins. You can start with Essential Presence to build your foundation and upgrade to Practice Growth or Clinic Authority anytime as your patient volume scales.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact Section -->
-  <section id="contact" class="section">
+  <section id="contact" class="section section-alt">
     <div class="container contact-grid">
       <div class="contact-info">
         <span class="eyebrow">Start Growing</span>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Doctor Bio & Google Review Generator | DocSurge</title>
+  <meta name="description" content="Generate NMC-compliant Instagram bios and polite WhatsApp Google Review templates for doctors, dentists, and dermatologists in seconds." />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --secondary: #0f172a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--secondary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 3rem 5% 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid #ccfbf1;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      color: var(--secondary);
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1rem 5% 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 850px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+    }
+
+    /* Form Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: var(--secondary);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .generate-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .generate-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Output Area */
+    .output-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .template-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      position: relative;
+    }
+
+    .template-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .template-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .template-text {
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: pre-line;
+      padding-right: 4.5rem;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--secondary);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .copy-btn.copied {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--secondary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1.75rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .cta-banner h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-banner p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .cta-banner a {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Doc<span>Surge</span></a>
+    <a href="index.html#audit" class="nav-btn">Get Free Profile Audit</a>
+  </header>
+
+  <section class="hero">
+    <span class="badge">Free Doctor Utility • 100% NMC Guideline Safe</span>
+    <h1>Instant Doctor Bio &amp; Google Review Generator</h1>
+    <p>Create a trustworthy Instagram/LinkedIn bio and polite WhatsApp review messages for your clinic reception desk in 10 seconds.</p>
+  </section>
+
+  <main class="container">
+    <!-- Input Form -->
+    <div class="card">
+      <h2>1. Enter Your Practice Details</h2>
+      <form id="generatorForm">
+        <div class="form-group">
+          <label for="docName">Doctor's Full Name</label>
+          <input type="text" id="docName" placeholder="e.g., Dr. Rohan Verma" value="Dr. Rohan Verma" required />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="degree">Qualification / Degree</label>
+            <input type="text" id="degree" placeholder="e.g., MDS / MD / MBBS" value="MDS" required />
+          </div>
+          <div class="form-group">
+            <label for="specialty">Specialty</label>
+            <select id="specialty">
+              <option value="Dentist">Dentist / Dental Surgeon</option>
+              <option value="Dermatologist">Dermatologist / Skin Specialist</option>
+              <option value="General Physician">General Physician / Family Doctor</option>
+              <option value="Pediatrician">Pediatrician</option>
+              <option value="Orthopedic">Orthopedic Specialist</option>
+              <option value="Gynecologist">Gynecologist &amp; Obstetrician</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="clinicName">Clinic / Hospital Name</label>
+            <input type="text" id="clinicName" placeholder="e.g., Pearl Dental Care" value="Pearl Dental Care" required />
+          </div>
+          <div class="form-group">
+            <label for="city">City / Locality</label>
+            <input type="text" id="city" placeholder="e.g., Indiranagar, Bengaluru" value="Bengaluru" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewLink">Google Review Link (Optional)</label>
+          <input type="text" id="reviewLink" placeholder="Paste your clinic's Google review link here" />
+        </div>
+
+        <button type="submit" class="generate-btn">Generate Templates</button>
+      </form>
+    </div>
+
+    <!-- Output Templates -->
+    <div class="output-section">
+      <!-- Bios -->
+      <div class="card">
+        <h2>2. Instagram &amp; LinkedIn Bio Options</h2>
+        <div id="bioResults"></div>
+      </div>
+
+      <!-- Review Scripts -->
+      <div class="card">
+        <h2>3. WhatsApp Google Review Scripts (For Reception Desk)</h2>
+        <div id="reviewResults"></div>
+      </div>
+
+      <!-- Conversion CTA -->
+      <div class="cta-banner">
+        <h3>Want us to manage your entire social presence?</h3>
+        <p>We script, edit, and publish educational reels and boost your Google Clinic ranking in just 2 hours of your time per month.</p>
+        <a href="index.html">Explore DocSurge Packages →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 DocSurge Digital. Ethical Digital Presence for Healthcare Professionals.
+  </footer>
+
+  <script>
+    const specialtyFocus = {
+      "Dentist": {
+        focus: "Preventive Dentistry, Smile Care & Pain-Free Treatments",
+        hook: "Helping families build healthy, confident smiles",
+        education: "Daily oral hygiene & dental myth-busting"
+      },
+      "Dermatologist": {
+        focus: "Clinical Dermatology, Acne, Hair & Evidence-Based Skin Health",
+        hook: "Simplifying skin & hair science without the hype",
+        education: "Evidence-based skincare & hair health tips"
+      },
+      "General Physician": {
+        focus: "Preventive Healthcare, Diabetes, Hypertension & Family Wellness",
+        hook: "Guiding families toward long-term preventive health",
+        education: "Practical lifestyle & preventive medicine tips"
+      },
+      "Pediatrician": {
+        focus: "Newborn Care, Child Nutrition, Growth & Immunization",
+        hook: "Supporting parents through every milestone of childhood",
+        education: "Calm, practical child health guidance for parents"
+      },
+      "Orthopedic": {
+        focus: "Joint Health, Spine Care, Sports Injuries & Mobility",
+        hook: "Helping you move better and live pain-free",
+        education: "Bone health, posture & injury prevention tips"
+      },
+      "Gynecologist": {
+        focus: "Women's Wellness, Maternity Care & Hormonal Health",
+        hook: "Empowering women with clear, compassionate healthcare",
+        education: "Women's health, PCOS & pregnancy awareness"
+      }
+    };
+
+    function generateTemplates() {
+      const name = document.getElementById("docName").value.trim() || "Dr. Rohan Verma";
+      const degree = document.getElementById("degree").value.trim() || "MD";
+      const specialty = document.getElementById("specialty").value;
+      const clinic = document.getElementById("clinicName").value.trim() || "City Care Clinic";
+      const city = document.getElementById("city").value.trim() || "Mumbai";
+      const rawLink = document.getElementById("reviewLink").value.trim();
+      const linkText = rawLink ? rawLink : "[Paste Your Google Review Link Here]";
+
+      const specData = specialtyFocus[specialty] || specialtyFocus["General Physician"];
+
+      const bios = [
+        {
+          label: "Option 1: Clean & Clinical (Recommended for Instagram)",
+          text: `${name} (${degree})
+${specialty} | ${city}
+Focus: ${specData.focus}
+Consulting at ${clinic}
+Topics: ${specData.education}
+Book Consultation / Clinic Location below`
+        },
+        {
+          label: "Option 2: Patient-Friendly & Educational",
+          text: `${name} • ${degree}
+${specData.hook}
+Location: ${clinic}, ${city}
+Sharing simple, science-backed health education
+Note: Educational content only — not medical advice`
+        },
+        {
+          label: "Option 3: Short & Authority-Focused (Great for X / LinkedIn)",
+          text: `${name}, ${degree} | ${specialty} at ${clinic}, ${city}. Focused on ${specData.focus.toLowerCase()} & ethical patient education.`
+        }
+      ];
+
+      const reviews = [
+        {
+          label: "Script 1: Warm Post-Visit Message (Send 2 Hours After Visit)",
+          text: `Namaste! Thank you for visiting ${clinic} today. We hope you had a comfortable consultation with ${name}.
+
+If you found our care helpful, could you take 30 seconds to share your feedback on Google? Your experience helps other patients in ${city} find reliable care:
+${linkText}
+
+Wishing you good health!
+– Team ${clinic}`
+        },
+        {
+          label: "Script 2: Short & Direct (Best for Follow-Up Patients)",
+          text: `Hello from ${clinic}! Thank you for trusting ${name} with your care. If you were satisfied with your visit, we would truly appreciate a quick rating on our Google profile:
+${linkText}
+
+Thank you for your time!`
+        },
+        {
+          label: "Script 3: Helpful Guidance Prompt",
+          text: `Hi! We hope you are feeling much better after your visit to ${clinic}, ${city}. If ${name}'s guidance was helpful, please consider leaving a brief review on Google so others searching for a ${specialty.toLowerCase()} nearby can make an informed choice:
+${linkText}`
+        }
+      ];
+
+      renderCards("bioResults", bios);
+      renderCards("reviewResults", reviews);
+    }
+
+    function renderCards(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      items.forEach((item) => {
+        const box = document.createElement("div");
+        box.className = "template-box";
+
+        const tag = document.createElement("span");
+        tag.className = "template-tag";
+        tag.textContent = item.label;
+
+        const text = document.createElement("div");
+        text.className = "template-text";
+        text.textContent = item.text;
+
+        const btn = document.createElement("button");
+        btn.className = "copy-btn";
+        btn.type = "button";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", () => copyText(item.text, btn));
+
+        box.appendChild(tag);
+        box.appendChild(text);
+        box.appendChild(btn);
+        container.appendChild(box);
+      });
+    }
+
+    function copyText(text, btnElement) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btnElement.textContent;
+        btnElement.textContent = "Copied!";
+        btnElement.classList.add("copied");
+        setTimeout(() => {
+          btnElement.textContent = originalText;
+          btnElement.classList.remove("copied");
+        }, 1800);
+      });
+    }
+
+    document.getElementById("generatorForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      generateTemplates();
+    });
+
+    generateTemplates();
+  </script>
+</body>
+</html>
